@@ -7,7 +7,6 @@ import { useVslSource } from "@/context/VslVariant";
 import { getAppUrl } from "@/lib/leadToken";
 import { posthog } from "@/lib/posthog";
 import "./trending-styles.css";
-import { internationalDemoVideos, internationalFinalDemoId } from "@/data/internationalLanding";
 import { indiaDemoPosters } from "@/data/landingPreviewPosters";
 
 interface TrendingTemplate {
@@ -223,30 +222,9 @@ export default function TrendingStyles({ international = false }: { internationa
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["trending-styles", international],
+    queryKey: ["trending-styles"],
     queryFn: async ({ signal }): Promise<TrendingTemplate[]> => {
-      if (international) {
-        const { data: finalDemo, error } = await supabase
-          .from("product_ad_video")
-          .select("id,name,preview_image,video_url,global_video_url")
-          .eq("id", internationalFinalDemoId)
-          .abortSignal(signal)
-          .maybeSingle();
-        if (error) throw error;
-
-        const video = finalDemo?.global_video_url || finalDemo?.video_url;
-        if (!finalDemo || !video) return [...internationalDemoVideos];
-
-        return [
-          ...internationalDemoVideos,
-          {
-            id: finalDemo.id,
-            name: finalDemo.name ?? "Trending style",
-            poster: finalDemo.preview_image,
-            video,
-          },
-        ];
-      }
+      // All visitors see the same active, ranked videos as the Indian landing page.
       const { data, error } = await supabase
         .from("product_ad_video")
         .select("id,name,preview_image,video_url")
@@ -272,7 +250,7 @@ export default function TrendingStyles({ international = false }: { internationa
     staleTime: 5 * 60 * 1000,
     retry: 1,
   });
-  const templates = data ?? (international ? internationalDemoVideos : []);
+  const templates = data ?? [];
   // Fill narrow India feeds before duplicating the row for a seamless loop.
   const row = !international && templates.length > 0 && templates.length < 6
     ? Array.from({ length: 6 }, (_, index) => templates[index % templates.length])
