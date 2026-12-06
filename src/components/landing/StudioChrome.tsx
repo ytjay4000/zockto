@@ -69,7 +69,7 @@ export function StudioHeader() {
   const home =
     location.pathname === "/" || location.pathname.startsWith("/vsl");
   const sectionPath = home
-    ? (source === internationalLandingSource ? location.search : "")
+    ? location.search
     : homePath;
   const links = [
     ["See example ads", sectionPath + "#work"],

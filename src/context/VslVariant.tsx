@@ -42,6 +42,8 @@ const make = (
 export const VSL_VARIANTS: Record<string, VslVariant> = {
   "299": make(299, 30),
   "199": make(199, 30),
+  // Same ₹199 offer; retain the original campaign source in app links.
+  "199gst": make(199, 30, { source: "199gst" }),
   "99": make(99, 15, {
     ctaLabel: "Get Started",
     offerLabel: "Get Started",
