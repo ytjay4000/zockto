@@ -264,12 +264,12 @@ export default function PremiumLanding({ pricingOnly = false }) {
   const { isIndia, loading } = useGeoLocation();
   const international =
     source === internationalLandingSource || isInternationalVisitor(isIndia, loading);
-  const showPackages = !international && variant.price === 199;
-  const pricing = international ? <InternationalPricing /> : (
-    <>
-      {(!pricingOnly || !showPackages) && <Offer />}
-      {showPackages && <VideoPackages detailed={pricingOnly} />}
-    </>
+  const pricing = international ? (
+    <InternationalPricing />
+  ) : variant.price === 199 ? (
+    <VideoPackages />
+  ) : (
+    <Offer />
   );
 
   if (pricingOnly) {

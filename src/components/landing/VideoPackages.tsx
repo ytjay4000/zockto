@@ -1,5 +1,5 @@
-import { ArrowRight, Check, ShieldCheck } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Check, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { StudioCreateButton } from "./StudioChrome";
 import "./video-packages.css";
@@ -11,38 +11,6 @@ const packages = [
 ];
 
 const format = (value: number) => value.toLocaleString("en-IN");
-
-export default function VideoPackages({ detailed }: { detailed: boolean }) {
-  const { search } = useLocation();
-  if (detailed) return <PlanComparison />;
-  return (
-    <section className="video-packs" id="packages" aria-labelledby="pack-heading">
-      <div className="studio-container">
-        <div className="pack-heading">
-          <div>
-            <p className="studio-eyebrow">30-day packages</p>
-            <h2 id="pack-heading">Need more videos? <em>Pay less per ad.</em></h2>
-          </div>
-          <Link className="studio-button" to={`/pricing${search}#packages`}>
-            Compare packages <ArrowRight size={16} />
-          </Link>
-        </div>
-        <p className="pack-intro">Pay once for 30 days. No automatic renewal.</p>
-        <div className="pack-grid">
-          {packages.map(({ name, price, videos }) => (
-            <article className={name === "Creator" ? "pack featured-pack" : "pack"} key={name}>
-              <h3>{name} {name === "Creator" && <span>Most popular</span>}</h3>
-              <p className="pack-price">₹{format(price)} <small>total</small></p>
-              <p className="pack-volume">Up to <strong>{videos}</strong> edited video ads</p>
-              <p className="pack-rate">≈ ₹{Math.round(price / videos)} per 10-second ad</p>
-            </article>
-          ))}
-        </div>
-        <p className="pack-note">Rates assume you use all credits for fully edited 10-second ads. Longer videos use more credits, so you’ll get fewer ads.</p>
-      </div>
-    </section>
-  );
-}
 
 const trialFeatures = [
   "75 credits (no expiry)", "Fully edited video", "3 free image ads",
@@ -64,7 +32,7 @@ function Features({ items }: { items: string[] }) {
 
 function TrialCard() {
   return (
-    <article className="trial-layout">
+    <article id="pricing" className="trial-layout">
       <div>
         <p className="studio-eyebrow">Trial Plan</p>
         <h2>Your first video ad.<br /><em>One clear price.</em></h2>
@@ -136,7 +104,7 @@ function PackageCard({ plan, yearly }: { plan: typeof packages[number]; yearly: 
   );
 }
 
-function PlanComparison() {
+export default function VideoPackages() {
   const [yearly, setYearly] = useState(false);
   return (
     <section id="packages" className="plan-comparison studio-container" aria-label="Compare video ad plans">

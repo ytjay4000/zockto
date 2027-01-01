@@ -1,24 +1,3 @@
-.video-packs {
-  padding-block: clamp(48px, 6vw, 88px);
-  border-bottom: 1px solid var(--studio-line);
-}
-.pack-heading, .pack h3 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.pack-heading, .pack h3 {
-  justify-content: space-between;
-}
-.pack-heading .studio-button {
-  flex-shrink: 0;
-  align-self: flex-end;
-}
-.video-packs .pack-intro, .video-packs .pack-note {
-  margin-top: 18px;
-  color: #5d6156;
-  line-height: 1.65;
-}
 .pack-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -42,6 +21,10 @@
   --secondary: #dae0d3;
 }
 .pack h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   width: 100%;
   font-size: 18px;
   font-weight: 500;
@@ -65,7 +48,7 @@
   line-height: 1.1;
   font-weight: 500;
 }
-.pack-price small, .video-packs .pack-note {
+.pack-price small {
   font-size: 13px;
   letter-spacing: normal;
   font-weight: 400;
@@ -90,21 +73,6 @@
     gap: 12px;
     margin-top: 24px;
   }
-  .video-packs .studio-container {
-    display: flex;
-    flex-direction: column;
-  }
-  .pack-heading {
-    display: contents;
-  }
-  .pack-heading .studio-button {
-    order: 1;
-    margin-top: 22px;
-    width: 100%;
-  }
-  .pack-heading em {
-    display: block;
-  }
   .pack .pack-price {
     margin-block: 14px 10px;
   }
@@ -114,6 +82,7 @@
   padding-block: clamp(40px, 5vw, 76px);
 }
 .trial-layout {
+  scroll-margin-top: 100px;
   display: grid;
   grid-template-columns: 1fr .85fr;
   align-items: center;
