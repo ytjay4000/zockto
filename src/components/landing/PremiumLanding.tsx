@@ -267,7 +267,7 @@ export default function PremiumLanding({ pricingOnly = false }) {
   const showPackages = !international && variant.price === 199;
   const pricing = international ? <InternationalPricing /> : (
     <>
-      <Offer />
+      {(!pricingOnly || !showPackages) && <Offer />}
       {showPackages && <VideoPackages detailed={pricingOnly} />}
     </>
   );
