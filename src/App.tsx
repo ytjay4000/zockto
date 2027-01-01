@@ -39,6 +39,7 @@ const App = () => (
         <InAppBrowserPrompt />
         <Routes>
           <Route path="/" element={<VSL variant="199" />} />
+          <Route path="/pricing" element={<VSL variant="199" pricingOnly />} />
           <Route path="/home" element={<Index />} />
           <Route path="/pt" element={<IndexPt />} />
           <Route path="/blog" element={<Blog />} />

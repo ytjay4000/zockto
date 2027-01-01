@@ -22,6 +22,7 @@ import SalesProof from "./SalesProof";
 import PlatformLogos from "./PlatformLogos";
 import { useGeoLocation } from "@/hooks/useGeoLocation";
 import { internationalLandingSource, isInternationalVisitor, shouldShowVoiceTestimonials } from "@/data/internationalLanding";
+import VideoPackages from "./VideoPackages";
 import InternationalPricing from "./InternationalPricing";
 import {
   StudioHeader as Header,
@@ -256,13 +257,37 @@ function Questions({ international = false }: { international?: boolean }) {
   );
 }
 
-export default function PremiumLanding() {
+export default function PremiumLanding({ pricingOnly = false }) {
   const { scrollYProgress } = useScroll();
   const variant = useVslVariant();
   const source = useVslSource();
   const { isIndia, loading } = useGeoLocation();
   const international =
     source === internationalLandingSource || isInternationalVisitor(isIndia, loading);
+  const showPackages = !international && variant.price === 199;
+  const pricing = international ? <InternationalPricing /> : (
+    <>
+      <Offer />
+      {showPackages && <VideoPackages detailed={pricingOnly} />}
+    </>
+  );
+
+  if (pricingOnly) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <div className="studio-landing studio-sales" id="top">
+          <Header />
+          <main id="main-content">
+            <h1 className="sr-only">Video ad pricing</h1>
+            {pricing}
+            <Questions international={international} />
+          </main>
+          <StudioFooter />
+        </div>
+      </MotionConfig>
+    );
+  }
+
   const offerNote = international ? "" : variant.refundNote;
   return (
     <MotionConfig reducedMotion="user">
@@ -325,7 +350,7 @@ export default function PremiumLanding() {
             showVoice={shouldShowVoiceTestimonials(international)}
             renderCta={(placement) => <CreateButton placement={placement} />}
           />
-          {international ? <InternationalPricing /> : <Offer />}
+          {pricing}
           <Questions international={international} />
           <section className="studio-final">
             <div className="studio-container">

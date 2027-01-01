@@ -14,10 +14,11 @@ import {
 export type VslVariantKey = "99" | "199" | "299" | "999";
 
 interface VslProps {
+  pricingOnly?: boolean;
   variant?: VslVariantKey;
 }
 
-const VSL = ({ variant = "199" }: VslProps) => {
+const VSL = ({ variant = "199", pricingOnly = false }: VslProps) => {
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const sourceParam = searchParams.get("source");
@@ -47,11 +48,11 @@ const VSL = ({ variant = "199" }: VslProps) => {
   return (
     <VslVariantProvider value={vv}>
       <SEO
-        title="AI Ads that look Real. | Zockto"
+        title={pricingOnly ? "Video ad pricing | Zockto" : "AI Ads that look Real. | Zockto"}
         description={internationalCampaign ? description : `${description} ${offerDescription}`}
         path={canonicalPath}
       />
-      <PremiumLanding />
+      <PremiumLanding pricingOnly={pricingOnly} />
     </VslVariantProvider>
   );
 };

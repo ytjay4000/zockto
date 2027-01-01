@@ -75,7 +75,7 @@ export function StudioHeader() {
     ["See example ads", sectionPath + "#work"],
     ["How it works", sectionPath + "#process"],
     ["Customer stories", sectionPath + "#stories"],
-    ["Pricing", sectionPath + "#pricing"],
+    ["Pricing", source === "199" || source === "199gst" ? pagePath("/pricing", source) : sectionPath + "#pricing"],
     ["Demo", pagePath("/demo", source)],
     ["Contact", pagePath("/contact", source)],
   ];
